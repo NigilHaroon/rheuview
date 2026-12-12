@@ -1,0 +1,933 @@
+{
+ "semester": {
+  "title": "Semester 1: Foundations of MSK radiology",
+  "description": "How to read musculoskeletal films: views, an organized approach, and the common arthritides by anatomic region.",
+  "exam_question_count": 10,
+  "exam_pass_percent": 70
+ },
+ "lesson": {
+  "title": "Reading radiographs: the upper extremity",
+  "region": "Hand, wrist, shoulder & elbow",
+  "topic": "Inflammatory vs degenerative arthritis",
+  "author": "Arthur A.M. Bookman MD FRCPC",
+  "summary": "A systematic approach to hand, wrist, shoulder and elbow films, with 16 cases spanning RA, PsA, gout, CPPD, scleroderma, sarcoidosis, septic arthritis and AVN."
+ },
+ "slides": [
+  {
+   "kind": "title",
+   "page": 1,
+   "reveal_page": null,
+   "title": "Rheumatology Principles for Reading Radiographs: Upper Extremities",
+   "body": "Arthur A.M. Bookman MD FRCPC\nDivision of Rheumatology, University of Toronto",
+   "image_key": "sample/upper-extremity/01.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 0.0,
+   "audio_end": 67.9
+  },
+  {
+   "kind": "content",
+   "page": 3,
+   "reveal_page": null,
+   "title": "Objectives",
+   "body": "- Learn the standard x-ray views for each anatomical site and what they show\n- Discuss the caveats for over-reading films\n- Learn how to assemble data into a cogent diagnosis\n- Practice reading films",
+   "image_key": "sample/upper-extremity/03.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 67.9,
+   "audio_end": 120.5
+  },
+  {
+   "kind": "section",
+   "page": 4,
+   "reveal_page": null,
+   "title": "The Hand",
+   "body": "",
+   "image_key": "sample/upper-extremity/04.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 120.5,
+   "audio_end": 150.6
+  },
+  {
+   "kind": "content",
+   "page": 5,
+   "reveal_page": null,
+   "title": "Follow a simple algorithm",
+   "body": "Articular or non-articular? If articular, inflammatory or degenerative? Then seropositive, seronegative, crystal or septic.",
+   "image_key": "sample/upper-extremity/05.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 150.6,
+   "audio_end": 218.9
+  },
+  {
+   "kind": "content",
+   "page": 6,
+   "reveal_page": null,
+   "title": "What happens with time?",
+   "body": "",
+   "image_key": "sample/upper-extremity/06.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 218.9,
+   "audio_end": 283.8
+  },
+  {
+   "kind": "content",
+   "page": 7,
+   "reveal_page": null,
+   "title": "What happens with time?",
+   "body": "",
+   "image_key": "sample/upper-extremity/07.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 283.8,
+   "audio_end": 342.0
+  },
+  {
+   "kind": "content",
+   "page": 8,
+   "reveal_page": null,
+   "title": "What happens with time?",
+   "body": "",
+   "image_key": "sample/upper-extremity/08.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 342.0,
+   "audio_end": 401.5
+  },
+  {
+   "kind": "content",
+   "page": 9,
+   "reveal_page": null,
+   "title": "What happens with time?",
+   "body": "",
+   "image_key": "sample/upper-extremity/09.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 401.5,
+   "audio_end": 459.3
+  },
+  {
+   "kind": "content",
+   "page": 10,
+   "reveal_page": null,
+   "title": "What happens with time?",
+   "body": "Inflammatory arthritis: fusiform soft tissue swelling (days), periarticular osteopenia (1\u20133 months), erosions and periostitis (6\u201312 months), diffuse joint space loss (1\u20132 years), ankylosis, subluxation, osteolysis (3\u20135 years).\n\nDegenerative arthritis: angular soft tissue changes, subchondral sclerosis, osteophytes, segmental joint space loss, angulation and loose bodies.",
+   "image_key": "sample/upper-extremity/10.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 459.3,
+   "audio_end": 521.3
+  },
+  {
+   "kind": "content",
+   "page": 11,
+   "reveal_page": null,
+   "title": "Reading the hand film (1 of 5)",
+   "body": "Work through soft tissue, then bone, then joint spaces.",
+   "image_key": "sample/upper-extremity/11.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 521.3,
+   "audio_end": 570.7
+  },
+  {
+   "kind": "content",
+   "page": 12,
+   "reveal_page": null,
+   "title": "Reading the hand film (2 of 5)",
+   "body": "",
+   "image_key": "sample/upper-extremity/12.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 570.7,
+   "audio_end": 652.3
+  },
+  {
+   "kind": "content",
+   "page": 13,
+   "reveal_page": null,
+   "title": "Reading the hand film (3 of 5)",
+   "body": "",
+   "image_key": "sample/upper-extremity/13.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 652.3,
+   "audio_end": 711.5
+  },
+  {
+   "kind": "content",
+   "page": 14,
+   "reveal_page": null,
+   "title": "Reading the hand film (4 of 5)",
+   "body": "",
+   "image_key": "sample/upper-extremity/14.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 711.5,
+   "audio_end": 765.5
+  },
+  {
+   "kind": "content",
+   "page": 15,
+   "reveal_page": null,
+   "title": "Reading the hand film (5 of 5)",
+   "body": "",
+   "image_key": "sample/upper-extremity/15.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 765.5,
+   "audio_end": 839.3
+  },
+  {
+   "kind": "section",
+   "page": 16,
+   "reveal_page": null,
+   "title": "Approaching a diagnosis",
+   "body": "Describe what you see",
+   "image_key": "sample/upper-extremity/16.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 839.3,
+   "audio_end": 863.8
+  },
+  {
+   "kind": "content",
+   "page": 17,
+   "reveal_page": null,
+   "title": "An organized approach",
+   "body": "- Collect as much information as possible\n- Soft tissue \u2192 bone \u2192 joint spaces\n- Specific features: erosions, osteophytes, periostitis, ankylosis, osteolysis, loose bodies, calcification",
+   "image_key": "sample/upper-extremity/17.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 863.8,
+   "audio_end": 926.1
+  },
+  {
+   "kind": "content",
+   "page": 18,
+   "reveal_page": null,
+   "title": "Summarize your findings",
+   "body": "Pay attention to the distribution of your findings.\n\n- Soft tissue, bone or joint: which is primary?\n- Symmetrical or asymmetrical?\n- MCP, PIP, DIP or random?\n- Monoarthritis or polyarthritis?",
+   "image_key": "sample/upper-extremity/18.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 926.1,
+   "audio_end": 978.0
+  },
+  {
+   "kind": "case",
+   "page": 19,
+   "reveal_page": 22,
+   "title": "Case 1",
+   "body": "1. Describe 2 abnormalities\n2. What tissues are primarily involved?\n3. What is the diagnosis?",
+   "image_key": "sample/upper-extremity/19.jpg",
+   "reveal_image_key": "sample/upper-extremity/22.jpg",
+   "reveal_text": "Bone and skin are involved: soft-tissue calcinosis (solid arrows) and resorption of the distal tufts (dashed arrows).\n\nDiagnosis: scleroderma.",
+   "notes": "",
+   "audio_start": 978.0,
+   "audio_end": 1083.3,
+   "reveal_audio_start": 1283.2,
+   "reveal_audio_end": 1344.1
+  },
+  {
+   "kind": "case",
+   "page": 20,
+   "reveal_page": 23,
+   "title": "Case 2",
+   "body": "1. Describe 2 abnormalities\n2. What tissue is primarily involved?\n3. What sort of disease is this? Septic? Inflammatory? Infiltrative?",
+   "image_key": "sample/upper-extremity/20.jpg",
+   "reveal_image_key": "sample/upper-extremity/23.jpg",
+   "reveal_text": "Bone is primarily involved, with an infiltrative pattern of lytic change in the phalanges.\n\nDiagnosis: sarcoidosis.",
+   "notes": "",
+   "audio_start": 1083.3,
+   "audio_end": 1170.8,
+   "reveal_audio_start": 1344.1,
+   "reveal_audio_end": 1412.4
+  },
+  {
+   "kind": "case",
+   "page": 21,
+   "reveal_page": 24,
+   "title": "Case 3",
+   "body": "1. Describe 3 abnormalities\n2. What is the distribution?\n3. What is the most likely diagnosis?",
+   "image_key": "sample/upper-extremity/21.jpg",
+   "reveal_image_key": "sample/upper-extremity/24.jpg",
+   "reveal_text": "Erosive change with periostitis in an asymmetrical distribution.\n\nDiagnosis: psoriatic arthritis.",
+   "notes": "",
+   "audio_start": 1170.8,
+   "audio_end": 1283.2,
+   "reveal_audio_start": 1412.4,
+   "reveal_audio_end": 1484.9
+  },
+  {
+   "kind": "section",
+   "page": 25,
+   "reveal_page": null,
+   "title": "How do you derive a diagnosis?",
+   "body": "",
+   "image_key": "sample/upper-extremity/25.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 1484.9,
+   "audio_end": 1499.7
+  },
+  {
+   "kind": "content",
+   "page": 26,
+   "reveal_page": null,
+   "title": "Start with a simple differential diagnosis of arthritis",
+   "body": "Inflammatory: seropositive, seronegative, crystal, infectious.\n\nDegenerative: primary, secondary.\n\nNon-articular: localized, generalized.",
+   "image_key": "sample/upper-extremity/26.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 1499.7,
+   "audio_end": 1558.6
+  },
+  {
+   "kind": "content",
+   "page": 27,
+   "reveal_page": null,
+   "title": "Follow a simple algorithm",
+   "body": "",
+   "image_key": "sample/upper-extremity/27.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 1558.6,
+   "audio_end": 1616.7
+  },
+  {
+   "kind": "case",
+   "page": 28,
+   "reveal_page": 30,
+   "title": "Case 4",
+   "body": "1. What is the distribution of the abnormalities?\n2. Inflammatory or degenerative?\n3. What is the disease?",
+   "image_key": "sample/upper-extremity/28.jpg",
+   "reveal_image_key": "sample/upper-extremity/30.jpg",
+   "reveal_text": "Distribution: DIP and PIP joints.\n\nDegenerative: osteoarthritis.",
+   "notes": "",
+   "audio_start": 1616.7,
+   "audio_end": 1721.9,
+   "reveal_audio_start": 1815.4,
+   "reveal_audio_end": 1886.4
+  },
+  {
+   "kind": "case",
+   "page": 29,
+   "reveal_page": 31,
+   "title": "Case 5",
+   "body": "1. Describe the abnormality\n2. Differential diagnosis?",
+   "image_key": "sample/upper-extremity/29.jpg",
+   "reveal_image_key": "sample/upper-extremity/31.jpg",
+   "reveal_text": "Differential diagnosis: rheumatoid arthritis, psoriatic arthritis, crystal arthritis.",
+   "notes": "",
+   "audio_start": 1721.9,
+   "audio_end": 1815.4,
+   "reveal_audio_start": 1886.4,
+   "reveal_audio_end": 1941.9
+  },
+  {
+   "kind": "section",
+   "page": 32,
+   "reveal_page": null,
+   "title": "Approaching a diagnosis",
+   "body": "Are the findings seropositive, seronegative, crystal or septic?",
+   "image_key": "sample/upper-extremity/32.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 1941.9,
+   "audio_end": 1978.3
+  },
+  {
+   "kind": "case",
+   "page": 33,
+   "reveal_page": 36,
+   "title": "Case 6",
+   "body": "There are two diagnoses here. Name them.",
+   "image_key": "sample/upper-extremity/33.jpg",
+   "reveal_image_key": "sample/upper-extremity/36.jpg",
+   "reveal_text": "Rheumatoid arthritis, with bilateral Colles fractures from osteoporosis (arrows).",
+   "notes": "",
+   "audio_start": 1978.3,
+   "audio_end": 2069.9,
+   "reveal_audio_start": 2276.3,
+   "reveal_audio_end": 2334.8
+  },
+  {
+   "kind": "case",
+   "page": 34,
+   "reveal_page": 37,
+   "title": "Case 7",
+   "body": "1. What findings are diagnostic here?\n2. What is the diagnosis?",
+   "image_key": "sample/upper-extremity/34.jpg",
+   "reveal_image_key": "sample/upper-extremity/37.jpg",
+   "reveal_text": "Psoriatic arthritis.",
+   "notes": "",
+   "audio_start": 2069.9,
+   "audio_end": 2174.0,
+   "reveal_audio_start": 2334.8,
+   "reveal_audio_end": 2389.3
+  },
+  {
+   "kind": "case",
+   "page": 35,
+   "reveal_page": 38,
+   "title": "Case 8",
+   "body": "1. List 3 abnormalities\n2. Diagnosis?",
+   "image_key": "sample/upper-extremity/35.jpg",
+   "reveal_image_key": "sample/upper-extremity/38.jpg",
+   "reveal_text": "Tophaceous gout: punched-out erosions with soft-tissue tophi (arrows).",
+   "notes": "",
+   "audio_start": 2174.0,
+   "audio_end": 2276.3,
+   "reveal_audio_start": 2389.3,
+   "reveal_audio_end": 2452.4
+  },
+  {
+   "kind": "case",
+   "page": 39,
+   "reveal_page": 41,
+   "title": "Case 9",
+   "body": "1. Describe the abnormality\n2. Preferred diagnosis?",
+   "image_key": "sample/upper-extremity/39.jpg",
+   "reveal_image_key": "sample/upper-extremity/41.jpg",
+   "reveal_text": "Swelling, osteopenia and diffuse narrowing of the left wrist.\n\nInflammatory: septic arthritis of the wrist (Staphylococcus).",
+   "notes": "",
+   "audio_start": 2452.4,
+   "audio_end": 2551.7,
+   "reveal_audio_start": 2648.1,
+   "reveal_audio_end": 2713.5
+  },
+  {
+   "kind": "case",
+   "page": 40,
+   "reveal_page": 42,
+   "title": "Case 10",
+   "body": "1. Inflammatory or degenerative?\n2. Preferred diagnosis?",
+   "image_key": "sample/upper-extremity/40.jpg",
+   "reveal_image_key": "sample/upper-extremity/42.jpg",
+   "reveal_text": "Degenerative: hemochromatosis arthropathy.",
+   "notes": "",
+   "audio_start": 2551.7,
+   "audio_end": 2648.1,
+   "reveal_audio_start": 2713.5,
+   "reveal_audio_end": 2776.2
+  },
+  {
+   "kind": "case",
+   "page": 43,
+   "reveal_page": 46,
+   "title": "Case 11",
+   "body": "1. Describe 3 abnormalities\n2. Preferred diagnosis?",
+   "image_key": "sample/upper-extremity/43.jpg",
+   "reveal_image_key": "sample/upper-extremity/46.jpg",
+   "reveal_text": "Psoriatic arthritis (arthritis mutilans).",
+   "notes": "",
+   "audio_start": 2776.2,
+   "audio_end": 2894.2,
+   "reveal_audio_start": 3071.8,
+   "reveal_audio_end": 3133.5
+  },
+  {
+   "kind": "case",
+   "page": 44,
+   "reveal_page": 47,
+   "title": "Case 12",
+   "body": "1. Distribution?\n2. Differential diagnosis?\n3. Preferred diagnosis?",
+   "image_key": "sample/upper-extremity/44.jpg",
+   "reveal_image_key": "sample/upper-extremity/47.jpg",
+   "reveal_text": "1. DIP and PIP joints\n2. Osteoarthritis, psoriatic arthritis\n3. Erosive osteoarthritis",
+   "notes": "",
+   "audio_start": 2894.2,
+   "audio_end": 2964.2,
+   "reveal_audio_start": 3133.5,
+   "reveal_audio_end": 3196.2
+  },
+  {
+   "kind": "case",
+   "page": 45,
+   "reveal_page": 48,
+   "title": "Case 13",
+   "body": "Diagnosis?",
+   "image_key": "sample/upper-extremity/45.jpg",
+   "reveal_image_key": "sample/upper-extremity/48.jpg",
+   "reveal_text": "Calcinosis. Scleroderma.",
+   "notes": "",
+   "audio_start": 2964.2,
+   "audio_end": 3071.8,
+   "reveal_audio_start": 3196.2,
+   "reveal_audio_end": 3253.9
+  },
+  {
+   "kind": "section",
+   "page": 49,
+   "reveal_page": null,
+   "title": "Shoulder & elbow",
+   "body": "",
+   "image_key": "sample/upper-extremity/49.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 3253.9,
+   "audio_end": 3283.1
+  },
+  {
+   "kind": "case",
+   "page": 50,
+   "reveal_page": 53,
+   "title": "Case 14",
+   "body": "1. What is this shoulder view?\n2. What is the abnormality?\n3. Name 3 possible causes",
+   "image_key": "sample/upper-extremity/50.jpg",
+   "reveal_image_key": "sample/upper-extremity/53.jpg",
+   "reveal_text": "AP view. CPPD (chondrocalcinosis, arrow).\n\nCauses include hyperparathyroidism, hemochromatosis and Wilson's disease.",
+   "notes": "",
+   "audio_start": 3283.1,
+   "audio_end": 3385.1,
+   "reveal_audio_start": 3589.8,
+   "reveal_audio_end": 3643.2
+  },
+  {
+   "kind": "case",
+   "page": 51,
+   "reveal_page": 54,
+   "title": "Case 15",
+   "body": "1. What are these shoulder views?\n2. Describe one abnormality",
+   "image_key": "sample/upper-extremity/51.jpg",
+   "reveal_image_key": "sample/upper-extremity/54.jpg",
+   "reveal_text": "AP and axillary views. Avascular necrosis of the humeral head (arrows).",
+   "notes": "",
+   "audio_start": 3385.1,
+   "audio_end": 3484.5,
+   "reveal_audio_start": 3643.2,
+   "reveal_audio_end": 3721.5
+  },
+  {
+   "kind": "case",
+   "page": 52,
+   "reveal_page": 55,
+   "title": "Case 16",
+   "body": "Inflammatory or degenerative?",
+   "image_key": "sample/upper-extremity/52.jpg",
+   "reveal_image_key": "sample/upper-extremity/55.jpg",
+   "reveal_text": "Degenerative.",
+   "notes": "",
+   "audio_start": 3484.5,
+   "audio_end": 3589.8,
+   "reveal_audio_start": 3721.5,
+   "reveal_audio_end": 3759.4
+  },
+  {
+   "kind": "content",
+   "page": 56,
+   "reveal_page": null,
+   "title": "Elbow, lateral view",
+   "body": "",
+   "image_key": "sample/upper-extremity/56.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 3759.4,
+   "audio_end": 3832.1
+  },
+  {
+   "kind": "content",
+   "page": 57,
+   "reveal_page": null,
+   "title": "Summary",
+   "body": "- Organize: soft tissue, bone, interspaces, distribution\n- Summarize\n- Categorize: periarticular or articular; degenerative or inflammatory; seropositive, seronegative, crystal or septic\n- Preferred and differential diagnosis",
+   "image_key": "sample/upper-extremity/57.jpg",
+   "reveal_image_key": null,
+   "reveal_text": "",
+   "notes": "",
+   "audio_start": 3832.1,
+   "audio_end": 3891.9
+  }
+ ],
+ "questions": [
+  {
+   "type": "mcq",
+   "prompt": "Case 1: which diagnosis best explains these findings?",
+   "data": {
+    "options": [
+     {
+      "id": "a",
+      "text": "Scleroderma"
+     },
+     {
+      "id": "b",
+      "text": "Rheumatoid arthritis"
+     },
+     {
+      "id": "c",
+      "text": "Psoriatic arthritis"
+     },
+     {
+      "id": "d",
+      "text": "Tophaceous gout"
+     }
+    ],
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Soft-tissue calcinosis with resorption of the distal tufts (acro-osteolysis) points to scleroderma: the disease is in the skin and bone, not the joints.",
+   "image_key": "sample/upper-extremity/19.jpg",
+   "reveal_image_key": "sample/upper-extremity/22.jpg"
+  },
+  {
+   "type": "mcq",
+   "prompt": "Case 2: what sort of disease is this?",
+   "data": {
+    "options": [
+     {
+      "id": "a",
+      "text": "Septic"
+     },
+     {
+      "id": "b",
+      "text": "Inflammatory"
+     },
+     {
+      "id": "c",
+      "text": "Infiltrative"
+     },
+     {
+      "id": "d",
+      "text": "Degenerative"
+     }
+    ],
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "The bone itself is primarily involved, with lytic change in the phalanges and preserved joints. This infiltrative pattern is typical of sarcoidosis.",
+   "image_key": "sample/upper-extremity/20.jpg",
+   "reveal_image_key": "sample/upper-extremity/23.jpg"
+  },
+  {
+   "type": "scale",
+   "prompt": "Case 4: on a scale from 1 (clearly degenerative) to 10 (clearly inflammatory), where do these findings sit?",
+   "data": {
+    "min": 1,
+    "max": 10,
+    "minLabel": "Clearly degenerative",
+    "maxLabel": "Clearly inflammatory",
+    "correct": 2,
+    "tolerance": 1
+   },
+   "explanation": "DIP and PIP involvement with joint space narrowing, sclerosis and osteophytes, without osteopenia or erosions: this is osteoarthritis.",
+   "image_key": "sample/upper-extremity/28.jpg",
+   "reveal_image_key": "sample/upper-extremity/30.jpg"
+  },
+  {
+   "type": "hotspot",
+   "prompt": "Case 6: there are two diagnoses here. Click on both distal radius (Colles) fractures.",
+   "data": {
+    "aspect": 0.75,
+    "required": 2,
+    "maxClicks": 3,
+    "targets": [
+     {
+      "id": "l",
+      "x": 0.19,
+      "y": 0.885,
+      "r": 0.075,
+      "label": "Left distal radius"
+     },
+     {
+      "id": "r",
+      "x": 0.79,
+      "y": 0.89,
+      "r": 0.075,
+      "label": "Right distal radius"
+     }
+    ]
+   },
+   "explanation": "Rheumatoid arthritis (symmetrical erosive MCP and wrist disease) with bilateral Colles fractures, reflecting osteoporosis.",
+   "image_key": "sample/upper-extremity/33.jpg",
+   "reveal_image_key": "sample/upper-extremity/36.jpg"
+  },
+  {
+   "type": "mcq",
+   "prompt": "Case 7: what is the diagnosis?",
+   "data": {
+    "options": [
+     {
+      "id": "a",
+      "text": "Psoriatic arthritis"
+     },
+     {
+      "id": "b",
+      "text": "Rheumatoid arthritis"
+     },
+     {
+      "id": "c",
+      "text": "Erosive osteoarthritis"
+     },
+     {
+      "id": "d",
+      "text": "Gout"
+     }
+    ],
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Distal erosive disease with bone proliferation and an asymmetrical pattern favours psoriatic arthritis.",
+   "image_key": "sample/upper-extremity/34.jpg",
+   "reveal_image_key": "sample/upper-extremity/37.jpg"
+  },
+  {
+   "type": "hotspot",
+   "prompt": "Case 8: click on 3 of the gouty erosions or tophi.",
+   "data": {
+    "aspect": 0.75,
+    "required": 3,
+    "maxClicks": 4,
+    "targets": [
+     {
+      "id": "a",
+      "x": 0.735,
+      "y": 0.115,
+      "r": 0.04,
+      "label": "Middle finger, distal"
+     },
+     {
+      "id": "b",
+      "x": 0.875,
+      "y": 0.14,
+      "r": 0.04,
+      "label": "Ring finger, distal"
+     },
+     {
+      "id": "c",
+      "x": 0.64,
+      "y": 0.31,
+      "r": 0.04,
+      "label": "Index finger PIP"
+     },
+     {
+      "id": "d",
+      "x": 0.51,
+      "y": 0.425,
+      "r": 0.04,
+      "label": "Little finger"
+     }
+    ]
+   },
+   "explanation": "Punched-out erosions with overhanging edges and soft-tissue tophi, scattered asymmetrically: tophaceous gout.",
+   "image_key": "sample/upper-extremity/35.jpg",
+   "reveal_image_key": "sample/upper-extremity/38.jpg"
+  },
+  {
+   "type": "mcq",
+   "prompt": "Case 9: what is the preferred diagnosis?",
+   "data": {
+    "options": [
+     {
+      "id": "a",
+      "text": "Septic arthritis of the wrist"
+     },
+     {
+      "id": "b",
+      "text": "Rheumatoid arthritis"
+     },
+     {
+      "id": "c",
+      "text": "CPPD arthropathy"
+     },
+     {
+      "id": "d",
+      "text": "Osteoarthritis"
+     }
+    ],
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "A single swollen, osteopenic wrist with diffuse joint space loss is septic until proven otherwise (here, Staphylococcus).",
+   "image_key": "sample/upper-extremity/39.jpg",
+   "reveal_image_key": "sample/upper-extremity/41.jpg"
+  },
+  {
+   "type": "mcq",
+   "prompt": "Case 10: what is the preferred diagnosis?",
+   "data": {
+    "options": [
+     {
+      "id": "a",
+      "text": "Hemochromatosis arthropathy"
+     },
+     {
+      "id": "b",
+      "text": "Rheumatoid arthritis"
+     },
+     {
+      "id": "c",
+      "text": "Erosive osteoarthritis"
+     },
+     {
+      "id": "d",
+      "text": "Psoriatic arthritis"
+     }
+    ],
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Degenerative change in the 2nd and 3rd MCP joints with hook-like osteophytes is characteristic of hemochromatosis.",
+   "image_key": "sample/upper-extremity/40.jpg",
+   "reveal_image_key": "sample/upper-extremity/42.jpg"
+  },
+  {
+   "type": "mcq",
+   "prompt": "Case 12: which belong in the differential diagnosis? Select all that apply.",
+   "data": {
+    "options": [
+     {
+      "id": "a",
+      "text": "Erosive osteoarthritis"
+     },
+     {
+      "id": "b",
+      "text": "Psoriatic arthritis"
+     },
+     {
+      "id": "c",
+      "text": "Rheumatoid arthritis"
+     },
+     {
+      "id": "d",
+      "text": "Septic arthritis"
+     }
+    ],
+    "correct": [
+     "a",
+     "b"
+    ],
+    "multiple": true
+   },
+   "explanation": "DIP and PIP disease: the differential is osteoarthritis (erosive) and psoriatic arthritis. Central erosions with a gull-wing appearance favour erosive OA.",
+   "image_key": "sample/upper-extremity/44.jpg",
+   "reveal_image_key": "sample/upper-extremity/47.jpg"
+  },
+  {
+   "type": "mcq",
+   "prompt": "Case 13: what is the diagnosis?",
+   "data": {
+    "options": [
+     {
+      "id": "a",
+      "text": "Scleroderma"
+     },
+     {
+      "id": "b",
+      "text": "Tophaceous gout"
+     },
+     {
+      "id": "c",
+      "text": "CPPD"
+     },
+     {
+      "id": "d",
+      "text": "Psoriatic arthritis"
+     }
+    ],
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Dense soft-tissue calcinosis in the fingers: scleroderma.",
+   "image_key": "sample/upper-extremity/45.jpg",
+   "reveal_image_key": "sample/upper-extremity/48.jpg"
+  },
+  {
+   "type": "hotspot",
+   "prompt": "Case 14: click on the chondrocalcinosis.",
+   "data": {
+    "aspect": 0.75,
+    "required": 1,
+    "maxClicks": 1,
+    "targets": [
+     {
+      "id": "a",
+      "x": 0.405,
+      "y": 0.285,
+      "r": 0.06,
+      "label": "Humeral head cartilage"
+     }
+    ]
+   },
+   "explanation": "A thin line of calcification follows the articular cartilage of the humeral head: CPPD. Consider hyperparathyroidism, hemochromatosis and Wilson's disease.",
+   "image_key": "sample/upper-extremity/50.jpg",
+   "reveal_image_key": "sample/upper-extremity/53.jpg"
+  },
+  {
+   "type": "hotspot",
+   "prompt": "Case 15: click on the area of avascular necrosis in each view.",
+   "data": {
+    "aspect": 0.75,
+    "required": 2,
+    "maxClicks": 2,
+    "targets": [
+     {
+      "id": "ap",
+      "x": 0.235,
+      "y": 0.305,
+      "r": 0.055,
+      "label": "AP view, humeral head"
+     },
+     {
+      "id": "ax",
+      "x": 0.755,
+      "y": 0.23,
+      "r": 0.07,
+      "label": "Axillary view, humeral head"
+     }
+    ]
+   },
+   "explanation": "Patchy sclerosis and lucency in the humeral head on both the AP and axillary views: avascular necrosis.",
+   "image_key": "sample/upper-extremity/51.jpg",
+   "reveal_image_key": "sample/upper-extremity/54.jpg"
+  },
+  {
+   "type": "scale",
+   "prompt": "Case 16: on a scale from 1 (clearly degenerative) to 10 (clearly inflammatory), where does this elbow sit?",
+   "data": {
+    "min": 1,
+    "max": 10,
+    "minLabel": "Clearly degenerative",
+    "maxLabel": "Clearly inflammatory",
+    "correct": 2,
+    "tolerance": 1
+   },
+   "explanation": "Osteophytes and joint space narrowing without osteopenia or erosions: degenerative.",
+   "image_key": "sample/upper-extremity/52.jpg",
+   "reveal_image_key": "sample/upper-extremity/55.jpg"
+  }
+ ],
+ "audio_note": "Slide timings are estimated from pauses in the recording and need checking with the voice-over sync tool."
+}
