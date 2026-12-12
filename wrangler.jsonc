@@ -11,10 +11,18 @@
     "binding": "ASSETS"
   },
   "d1_databases": [
-    { "binding": "DB", "database_name": "rheuview", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "rheuview", "database_id": "674d99ac-984e-4502-bef5-58d3868d457a", "migrations_dir": "migrations" }
   ],
   "r2_buckets": [
     { "binding": "MEDIA", "bucket_name": "rheuview-media" }
+  ],
+  "routes": [
+    { "pattern": "rheuview.com", "custom_domain": true },
+    { "pattern": "www.rheuview.com", "custom_domain": true },
+    { "pattern": "rheuview.ca", "custom_domain": true },
+    { "pattern": "www.rheuview.ca", "custom_domain": true },
+    { "pattern": "rheuview.app", "custom_domain": true },
+    { "pattern": "www.rheuview.app", "custom_domain": true }
   ],
   "vars": {
     "PRIMARY_HOST": "rheuview.com",

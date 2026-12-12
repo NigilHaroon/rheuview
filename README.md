@@ -43,9 +43,17 @@ npm test                               # grading unit tests
 5. `npm run seed -- --remote --audio "/path/to/audio.mp3"`
 6. `npm run user -- --remote --email you@example.com --name "Your Name" --role admin`
 7. `npm run deploy`
-8. In the Cloudflare dashboard, Workers & Pages → rheuview → Settings → Domains & Routes, add custom domains
-   `rheuview.com`, `www.rheuview.com`, `rheuview.ca`, `www.rheuview.ca`, `rheuview.app`, `www.rheuview.app`.
-   Cloudflare creates the DNS records; the Worker handles the redirects to rheuview.com.
+8. The six custom domains (`rheuview.com`, `rheuview.ca`, `rheuview.app` and their `www.`) are in `routes` in
+   `wrangler.jsonc`, so `wrangler deploy` attaches them and creates the DNS records. The Worker handles the
+   redirects to rheuview.com.
+
+**Production (live since 2026-12-12):** D1 `rheuview` (`674d99ac-…`), R2 `rheuview-media`, Worker `rheuview`.
+
+**Deploying from a Claude cloud session:** the session's proxy injects the Cloudflare token, which breaks Workers
+static-asset uploads (they authenticate with their own upload token). Use `npm run deploy:embedded` there instead:
+it bundles `dist/` into the Worker script (`worker/embedded.ts`, `wrangler.embedded.jsonc`). Run it with
+`CLOUDFLARE_API_TOKEN=dummy CLOUDFLARE_ACCOUNT_ID=c66e6dc8effe210fbe58b2ac8e0bee8c WRANGLER_SEND_METRICS=false`.
+Either deploy method works; the last one run is what's live.
 
 ## Content model
 
