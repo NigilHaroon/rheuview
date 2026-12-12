@@ -17,6 +17,8 @@ type Env = {
   ASSETS: Fetcher;
   PRIMARY_HOST: string;
   REDIRECT_HOSTS: string;
+  TURNSTILE_SITE_KEY?: string;
+  TURNSTILE_SECRET?: string;
 };
 
 type Vars = { user: SessionUser; token: string };
@@ -54,11 +56,36 @@ const requireUser = (...roles: Role[]) =>
     await next();
   };
 
+// ---------------------------------------------------------------- captcha (Cloudflare Turnstile)
+
+// Captcha is enforced only when both keys are configured (TURNSTILE_SITE_KEY var + TURNSTILE_SECRET secret).
+const captchaOn = (env: Env) => !!(env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET);
+
+async function captchaOk(c: C, token: unknown): Promise<boolean> {
+  if (!captchaOn(c.env)) return true;
+  if (typeof token !== "string" || !token || token.length > 2048) return false;
+  const form = new FormData();
+  form.append("secret", c.env.TURNSTILE_SECRET!);
+  form.append("response", token);
+  const ip = c.req.header("CF-Connecting-IP");
+  if (ip) form.append("remoteip", ip);
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
+    const out = await res.json<{ success: boolean }>();
+    return out.success === true;
+  } catch {
+    return false;
+  }
+}
+
+app.get("/api/config", (c) => c.json({ turnstileSiteKey: captchaOn(c.env) ? c.env.TURNSTILE_SITE_KEY : null }));
+
 // ---------------------------------------------------------------- auth routes
 
 app.post("/api/auth/login", async (c) => {
-  const { email, password, portal } = await c.req.json<{ email: string; password: string; portal?: string }>();
+  const { email, password, portal, captcha } = await c.req.json<{ email: string; password: string; portal?: string; captcha?: string }>();
   if (!email || !password) return bad(c, "Enter your email and password");
+  if (!(await captchaOk(c, captcha))) return bad(c, "Captcha check failed. Please try again.", 403);
   const row = await c.env.DB.prepare("SELECT * FROM users WHERE email = ? AND active = 1")
     .bind(email.trim())
     .first<{ id: string; email: string; name: string; role: Role; password_hash: string }>();
@@ -71,8 +98,9 @@ app.post("/api/auth/login", async (c) => {
 });
 
 app.post("/api/auth/signup", async (c) => {
-  const { name, email, password } = await c.req.json<{ name: string; email: string; password: string }>();
+  const { name, email, password, captcha } = await c.req.json<{ name: string; email: string; password: string; captcha?: string }>();
   if (!name?.trim() || !email?.includes("@")) return bad(c, "Enter your name and a valid email");
+  if (!(await captchaOk(c, captcha))) return bad(c, "Captcha check failed. Please try again.", 403);
   if (!password || password.length < 8) return bad(c, "Password must be at least 8 characters");
   const exists = await c.env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email.trim()).first();
   if (exists) return bad(c, "An account with this email already exists", 409);

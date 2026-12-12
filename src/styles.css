@@ -402,3 +402,5 @@ textarea { resize: vertical; }
   .text-slide h2 { font-size: 1.5rem; }
   .table th, .table td { padding: 8px 10px; }
 }
+.captcha:empty, .captcha > div:empty { display: none; }
+.captcha { min-height: 0; }

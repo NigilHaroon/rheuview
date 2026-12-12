@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { NavLink, Route, Routes, useNavigate } from "react-router";
 import { useAuth } from "../../auth";
 import { Logo } from "../../components/Layout";
+import Captcha, { type CaptchaHandle } from "../../components/Captcha";
 import Content from "./Content";
 import LessonEditor from "./LessonEditor";
 import QuestionEditor from "./QuestionEditor";
@@ -14,19 +15,24 @@ function AdminLogin() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [captcha, setCaptcha] = useState<string | null>(null);
+  const [captchaRequired, setCaptchaRequired] = useState(false);
+  const captchaRef = useRef<CaptchaHandle>(null);
   return (
     <div className="admin-login">
       <form
         className="card form"
         onSubmit={async (e) => {
           e.preventDefault();
-          setBusy(true);
           setError("");
+          if (captchaRequired && !captcha) return setError("Please complete the captcha.");
+          setBusy(true);
           try {
             if (user) await logout();
-            await login(email, password, "admin");
+            await login(email, password, "admin", captcha);
           } catch (err: any) {
             setError(err.message);
+            captchaRef.current?.reset();
           } finally {
             setBusy(false);
           }
@@ -37,6 +43,7 @@ function AdminLogin() {
         {user && <p className="muted small">You're signed in as {user.name} ({user.role}). Sign in with an administrator account to continue.</p>}
         <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" /></label>
         <label>Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" /></label>
+        <Captcha ref={captchaRef} onToken={setCaptcha} onRequired={setCaptchaRequired} action="admin" />
         {error && <div className="error">{error}</div>}
         <button className="btn btn-primary btn-block" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
       </form>

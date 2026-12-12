@@ -7,8 +7,8 @@ export type User = { id: string; email: string; name: string; role: Role };
 type AuthCtx = {
   user: User | null;
   ready: boolean;
-  login: (email: string, password: string, portal?: "main" | "admin") => Promise<User>;
-  signup: (name: string, email: string, password: string) => Promise<User>;
+  login: (email: string, password: string, portal?: "main" | "admin", captcha?: string | null) => Promise<User>;
+  signup: (name: string, email: string, password: string, captcha?: string | null) => Promise<User>;
   logout: () => Promise<void>;
 };
 
@@ -26,14 +26,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .finally(() => setReady(true));
   }, []);
 
-  const login = async (email: string, password: string, portal: "main" | "admin" = "main") => {
-    const r = await api<{ token: string; user: User }>("/api/auth/login", { body: { email, password, portal } });
+  const login = async (email: string, password: string, portal: "main" | "admin" = "main", captcha?: string | null) => {
+    const r = await api<{ token: string; user: User }>("/api/auth/login", { body: { email, password, portal, captcha } });
     setToken(r.token);
     setUser(r.user);
     return r.user;
   };
-  const signup = async (name: string, email: string, password: string) => {
-    const r = await api<{ token: string; user: User }>("/api/auth/signup", { body: { name, email, password } });
+  const signup = async (name: string, email: string, password: string, captcha?: string | null) => {
+    const r = await api<{ token: string; user: User }>("/api/auth/signup", { body: { name, email, password, captcha } });
     setToken(r.token);
     setUser(r.user);
     return r.user;
