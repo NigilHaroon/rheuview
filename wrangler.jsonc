@@ -26,6 +26,7 @@
   ],
   "vars": {
     "PRIMARY_HOST": "rheuview.com",
-    "REDIRECT_HOSTS": "rheuview.ca,www.rheuview.ca,rheuview.app,www.rheuview.app,www.rheuview.com"
+    "REDIRECT_HOSTS": "rheuview.ca,www.rheuview.ca,rheuview.app,www.rheuview.app,www.rheuview.com",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGsnO62ZG4MXqMhl"
   }
 }
