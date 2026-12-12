@@ -13,7 +13,8 @@
     "seed": "node scripts/seed-sample.mjs",
     "user": "node scripts/create-user.mjs",
     "deploy": "npm run build && wrangler deploy",
-    "dev:api": "wrangler dev --port 8787"
+    "dev:api": "wrangler dev --port 8787",
+    "deploy:embedded": "npm run build && node scripts/embed-static.mjs && wrangler deploy -c wrangler.embedded.jsonc"
   },
   "keywords": [],
   "author": "",

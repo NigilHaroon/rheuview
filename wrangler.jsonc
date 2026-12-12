@@ -16,6 +16,14 @@
   "r2_buckets": [
     { "binding": "MEDIA", "bucket_name": "rheuview-media" }
   ],
+  "routes": [
+    { "pattern": "rheuview.com", "custom_domain": true },
+    { "pattern": "www.rheuview.com", "custom_domain": true },
+    { "pattern": "rheuview.ca", "custom_domain": true },
+    { "pattern": "www.rheuview.ca", "custom_domain": true },
+    { "pattern": "rheuview.app", "custom_domain": true },
+    { "pattern": "www.rheuview.app", "custom_domain": true }
+  ],
   "vars": {
     "PRIMARY_HOST": "rheuview.com",
     "REDIRECT_HOSTS": "rheuview.ca,www.rheuview.ca,rheuview.app,www.rheuview.app,www.rheuview.com"
