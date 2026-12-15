@@ -404,7 +404,79 @@
    "audio_start": 2174.0,
    "audio_end": 2276.3,
    "reveal_audio_start": 2389.3,
-   "reveal_audio_end": 2452.4
+   "reveal_audio_end": 2452.4,
+   "animations": [
+    {
+     "id": "c8z",
+     "kind": "zoom",
+     "phase": "reveal",
+     "at": 2392,
+     "dur": 38,
+     "x": 0.47,
+     "y": 0.02,
+     "w": 0.5,
+     "h": 0.5
+    },
+    {
+     "id": "c8a",
+     "kind": "pulse",
+     "phase": "reveal",
+     "at": 2396,
+     "dur": null,
+     "x": 0.738,
+     "y": 0.118,
+     "r": 0.032,
+     "color": "yellow",
+     "label": "Erosion"
+    },
+    {
+     "id": "c8b",
+     "kind": "pulse",
+     "phase": "reveal",
+     "at": 2401,
+     "dur": null,
+     "x": 0.886,
+     "y": 0.135,
+     "r": 0.032,
+     "color": "yellow"
+    },
+    {
+     "id": "c8c",
+     "kind": "pulse",
+     "phase": "reveal",
+     "at": 2406,
+     "dur": null,
+     "x": 0.634,
+     "y": 0.318,
+     "r": 0.032,
+     "color": "yellow"
+    },
+    {
+     "id": "c8d",
+     "kind": "pulse",
+     "phase": "reveal",
+     "at": 2411,
+     "dur": null,
+     "x": 0.5,
+     "y": 0.428,
+     "r": 0.032,
+     "color": "yellow"
+    },
+    {
+     "id": "c8f",
+     "kind": "fade",
+     "phase": "reveal",
+     "at": 2432,
+     "dur": null,
+     "x": 0.49,
+     "y": 0.01,
+     "w": 0.48,
+     "h": 0.6,
+     "dim": true,
+     "color": "cyan",
+     "label": "Punched-out erosions with overhanging edges: gout"
+    }
+   ]
   },
   {
    "kind": "case",
@@ -507,7 +579,44 @@
    "audio_start": 3283.1,
    "audio_end": 3385.1,
    "reveal_audio_start": 3589.8,
-   "reveal_audio_end": 3643.2
+   "reveal_audio_end": 3643.2,
+   "animations": [
+    {
+     "id": "c14z",
+     "kind": "zoom",
+     "phase": "reveal",
+     "at": 3593,
+     "dur": 30,
+     "x": 0.16,
+     "y": 0.17,
+     "w": 0.4,
+     "h": 0.4
+    },
+    {
+     "id": "c14a",
+     "kind": "arrow",
+     "phase": "reveal",
+     "at": 3597,
+     "dur": null,
+     "x": 0.392,
+     "y": 0.272,
+     "x2": 0.27,
+     "y2": 0.42,
+     "color": "yellow",
+     "label": "Chondrocalcinosis"
+    },
+    {
+     "id": "c14p",
+     "kind": "pulse",
+     "phase": "reveal",
+     "at": 3603,
+     "dur": 12,
+     "x": 0.405,
+     "y": 0.285,
+     "r": 0.05,
+     "color": "cyan"
+    }
+   ]
   },
   {
    "kind": "case",
@@ -929,5 +1038,6 @@
    "reveal_image_key": "sample/upper-extremity/55.jpg"
   }
  ],
- "audio_note": "Slide timings are estimated from pauses in the recording and need checking with the voice-over sync tool."
+ "audio_note": "Slide timings are estimated from pauses in the recording and need checking with the voice-over sync tool.",
+ "animation_note": "Sample animations on Cases 8 and 14 (answer slides) use estimated times; check them in the animation editor."
 }

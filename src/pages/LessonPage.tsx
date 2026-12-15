@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { api, mediaUrl } from "../api";
 import ImageViewer from "../components/ImageViewer";
-import VoiceOver from "../components/VoiceOver";
+import VoiceOver, { voicePref, type VoiceState } from "../components/VoiceOver";
+import { slidePlayback, tapCount } from "../components/slideAnims";
+import type { AnimStep } from "../../shared/animations";
 
 export type Slide = {
   id: string;
@@ -17,6 +19,7 @@ export type Slide = {
   audio_end: number | null;
   reveal_audio_start: number | null;
   reveal_audio_end: number | null;
+  animations?: AnimStep[];
 };
 
 export type LessonData = {
@@ -62,7 +65,12 @@ export default function LessonPage() {
   const embed = params.has("embed");
   const [data, setData] = useState<LessonData | null>(null);
   const [error, setError] = useState("");
-  const [step, setStep] = useState(() => Number(params.get("step") ?? 0) || 0);
+  const [step, setStepRaw] = useState(() => Number(params.get("step") ?? 0) || 0);
+  // Animation taps shown on the current step (used when the voice-over is off).
+  const [taps, setTaps] = useState(0);
+  // Present mode's position on the animation timeline, when it is driving this embedded copy.
+  const [forcedT, setForcedT] = useState<number | undefined>(undefined);
+  const [voice, setVoice] = useState<VoiceState>(() => ({ enabled: embed ? false : voicePref(), playing: false, pos: 0, has: false }));
 
   useEffect(() => {
     api<LessonData>(`/api/lessons/${id}`).then(setData).catch((e) => setError(e.message));
@@ -70,11 +78,23 @@ export default function LessonPage() {
 
   const steps = useMemo(() => (data ? buildSteps(data.slides) : []), [data]);
 
+  /** Go to a step, with its animations either not started yet or all shown (when stepping back). */
+  const goTo = (n: number, at: "start" | "end" = "start") => {
+    const st = steps[n];
+    if (!st || !data) return;
+    setForcedT(undefined);
+    setStepRaw(n);
+    setTaps(at === "end" ? tapCount(data.slides[st.i], st.reveal) : 0);
+  };
+
   // Present mode drives the embedded app with postMessage.
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
       if (e.origin !== location.origin) return;
-      if (e.data?.type === "rv-step" && typeof e.data.step === "number") setStep(e.data.step);
+      if (e.data?.type === "rv-step" && typeof e.data.step === "number") {
+        setStepRaw(e.data.step);
+        setForcedT(typeof e.data.animT === "number" ? e.data.animT : undefined);
+      }
     };
     window.addEventListener("message", onMsg);
     return () => window.removeEventListener("message", onMsg);
@@ -88,15 +108,16 @@ export default function LessonPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step]);
 
+  const keys = useRef({ next: () => {}, back: () => {} });
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest("input, textarea, select")) return;
-      if (e.key === "ArrowRight") setStep((s) => Math.min(steps.length - 1, s + 1));
-      if (e.key === "ArrowLeft") setStep((s) => Math.max(0, s - 1));
+      if (e.key === "ArrowRight") keys.current.next();
+      if (e.key === "ArrowLeft") keys.current.back();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [steps.length]);
+  }, []);
 
   if (error) return <div className="error">{error}</div>;
   if (!data) return <div className="loading">Loading lesson…</div>;
@@ -109,6 +130,16 @@ export default function LessonPage() {
   const last = step >= steps.length - 1;
   const audioSrc = data.lesson.audio_key ? mediaUrl(data.lesson.audio_key) : null;
   const caseNumber = data.slides.slice(0, cur.i + 1).filter((s) => s.kind === "case").length;
+  const anim = slidePlayback(slide, revealed, voice, audioSrc, taps, forcedT);
+  const next = () => {
+    if (anim.pendingTaps > 0) setTaps(taps + 1);
+    else if (!last) goTo(step + 1);
+  };
+  const back = () => {
+    if (!anim.timed && forcedT === undefined && taps > 0) setTaps(taps - 1);
+    else if (step > 0) goTo(step - 1, "end");
+  };
+  keys.current = { next, back };
 
   return (
     <div className={`lesson ${embed ? "lesson-embed" : ""}`}>
@@ -122,6 +153,7 @@ export default function LessonPage() {
             start={revealed ? slide.reveal_audio_start : slide.audio_start}
             end={revealed ? slide.reveal_audio_end : slide.audio_end}
             cueKey={`${step}`}
+            onState={setVoice}
           />
         </div>
       )}
@@ -138,6 +170,8 @@ export default function LessonPage() {
               showRevealDefault={revealed}
               alt={slide.title}
               maxHeight={embed ? "48vh" : "70vh"}
+              focus={anim.zoom}
+              overlay={anim.overlay}
             />
           ) : (
             <div className={`text-slide kind-${slide.kind}`}>
@@ -171,19 +205,26 @@ export default function LessonPage() {
               start={revealed ? slide.reveal_audio_start : slide.audio_start}
               end={revealed ? slide.reveal_audio_end : slide.audio_end}
               cueKey={`${step}`}
+              onState={setVoice}
             />
           )}
+          {anim.pendingTaps > 0 && (
+            <div className="anim-taps" aria-label="Animation steps on this slide">
+              {Array.from({ length: anim.groups }, (_, i) => <span key={i} className={i < taps ? "on" : ""} />)}
+              <em>Tap Next to step through the highlights</em>
+            </div>
+          )}
           <div className="lesson-nav">
-            <button className="btn" disabled={step === 0} onClick={() => setStep(step - 1)}>← Back</button>
-            {!last && (
-              <button className="btn btn-primary" onClick={() => setStep(step + 1)}>
-                {isCase && !revealed && steps[step + 1]?.reveal ? "Reveal answer" : "Next →"}
+            <button className="btn" disabled={step === 0 && taps === 0} onClick={back}>← Back</button>
+            {(!last || anim.pendingTaps > 0) && (
+              <button className="btn btn-primary" onClick={next}>
+                {anim.pendingTaps > 0 ? "Next ▸" : isCase && !revealed && steps[step + 1]?.reveal ? "Reveal answer" : "Next →"}
               </button>
             )}
-            {last && data.questionCount > 0 && !embed && (
+            {last && anim.pendingTaps === 0 && data.questionCount > 0 && !embed && (
               <button className="btn btn-accent" onClick={() => nav(`/lesson/${data.lesson.id}/quiz`)}>Take the quiz →</button>
             )}
-            {last && !data.questionCount && !embed && <Link className="btn btn-primary" to="/learn">Finish</Link>}
+            {last && anim.pendingTaps === 0 && !data.questionCount && !embed && <Link className="btn btn-primary" to="/learn">Finish</Link>}
           </div>
           <div className="step-count muted small">Step {step + 1} of {steps.length} · use ← → keys</div>
         </aside>
@@ -193,7 +234,7 @@ export default function LessonPage() {
           {data.slides.map((s, i) => {
             const firstStep = steps.findIndex((st) => st.i === i);
             return (
-              <button key={s.id} className={`thumb ${cur.i === i ? "on" : ""}`} onClick={() => setStep(firstStep)} title={s.title}>
+              <button key={s.id} className={`thumb ${cur.i === i ? "on" : ""}`} onClick={() => goTo(firstStep)} title={s.title}>
                 {s.image_key ? <img src={mediaUrl(s.image_key)} alt="" loading="lazy" /> : <span>{s.title || `Slide ${i + 1}`}</span>}
                 {s.kind === "case" && <em>Case</em>}
               </button>

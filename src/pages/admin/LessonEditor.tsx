@@ -133,6 +133,7 @@ export default function LessonEditor() {
           <div className="voice-help">
             <p className="small muted">After uploading, save, then match each slide to its part of the recording.</p>
             <Link className="btn btn-sm" to={`/admin/lessons/${id}/voice`}>Sync voice-over to slides</Link>
+            <Link className="btn btn-sm" to={`/admin/lessons/${id}/animations`}>Slide animations</Link>
           </div>
         </div>
         <label className="check"><input type="checkbox" checked={!!lesson.published} onChange={(e) => set("published", e.target.checked ? 1 : 0)} /> Published (visible to learners)</label>

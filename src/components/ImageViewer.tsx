@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { HotspotTarget } from "../../shared/grading";
+import type { Region } from "../../shared/animations";
 
 // Interactive radiograph viewer: zoom (wheel, pinch, buttons), pan (drag), brightness/contrast/invert,
 // "show findings" swap to the annotated image, and three click modes:
@@ -31,6 +32,10 @@ type Props = {
   compact?: boolean;
   showRevealDefault?: boolean;
   extraTools?: ReactNode;
+  /** Region (image-relative) to zoom to with an animated move; null returns to the full image. */
+  focus?: Region | null;
+  /** Extra SVG drawn over the image in its 1000-wide viewBox; upp = viewBox units per screen pixel. */
+  overlay?: (d: { vbW: number; vbH: number; upp: number }) => ReactNode;
 };
 
 type View = { s: number; tx: number; ty: number };
@@ -47,7 +52,7 @@ export default function ImageViewer(props: Props) {
   const {
     src, revealSrc, alt = "", mode = "view", clicks = [], clickHits, maxClicks = 1, onClicksChange,
     targets = [], hitTargets, onTargetsChange, selectedTarget, onSelectTarget, onAspect,
-    height, maxHeight = "72vh", compact, showRevealDefault = false, extraTools,
+    height, maxHeight = "72vh", compact, showRevealDefault = false, extraTools, focus, overlay,
   } = props;
 
   const boxRef = useRef<HTMLDivElement>(null);
@@ -60,6 +65,7 @@ export default function ImageViewer(props: Props) {
   const [showAdjust, setShowAdjust] = useState(false);
   const [reveal, setReveal] = useState(showRevealDefault);
   const [full, setFull] = useState(false);
+  const [gliding, setGliding] = useState(false);
   const pointers = useRef(new Map<number, Point>());
   const drag = useRef<Drag | null>(null);
 
@@ -85,7 +91,33 @@ export default function ImageViewer(props: Props) {
     return () => ro.disconnect();
   }, [full]);
 
-  useEffect(() => reset(), [reset, src]);
+  // Fit the image, or zoom to the animation's focus region. A change of focus glides; a resize snaps.
+  const focusKey = focus ? `${focus.x},${focus.y},${focus.w},${focus.h}` : "";
+  const lastFocus = useRef<string | null>(null);
+  const lastSrc = useRef(src);
+  useEffect(() => {
+    if (!base.w) return;
+    const changed = lastFocus.current !== null && lastFocus.current !== focusKey && lastSrc.current === src;
+    lastFocus.current = focusKey;
+    lastSrc.current = src;
+    if (changed) {
+      setGliding(true);
+      const t = setTimeout(() => setGliding(false), 750);
+      applyFocus();
+      return () => clearTimeout(t);
+    }
+    applyFocus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reset, src, focusKey]);
+
+  function applyFocus() {
+    if (!focus) return reset();
+    const pad = 1.08;
+    const s = Math.min(MAX_S, Math.max(MIN_S, Math.min(box.w / (focus.w * base.w * pad), box.h / (focus.h * base.h * pad))));
+    const cx = (focus.x + focus.w / 2) * base.w * s;
+    const cy = (focus.y + focus.h / 2) * base.h * s;
+    setView(clampView({ s, tx: box.w / 2 - cx, ty: box.h / 2 - cy }));
+  }
 
   const clampView = useCallback(
     (v: View): View => {
@@ -273,7 +305,7 @@ export default function ImageViewer(props: Props) {
         }}
       >
         <div
-          className="iv-stage"
+          className={`iv-stage ${gliding ? "iv-glide" : ""}`}
           style={{ width: base.w, height: base.h, transform: `translate(${view.tx}px, ${view.ty}px) scale(${view.s})` }}
         >
           <img
@@ -322,6 +354,7 @@ export default function ImageViewer(props: Props) {
                   </g>
                 );
               })}
+            {overlay?.({ vbW, vbH, upp: vbW / (base.w * view.s || 1) })}
           </svg>
         </div>
 

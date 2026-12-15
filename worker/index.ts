@@ -10,6 +10,7 @@ import {
   type SessionUser,
 } from "./auth";
 import { grade, publicData, validateQuestionData, type QuestionType } from "../shared/grading";
+import { parseAnimations, validateAnimations } from "../shared/animations";
 
 type Env = {
   DB: D1Database;
@@ -169,12 +170,12 @@ app.get("/api/lessons/:id", requireUser(), async (c) => {
   const slides = (
     await c.env.DB.prepare(
       `SELECT id, position, kind, title, body, image_key, reveal_image_key, reveal_text,
-        audio_start, audio_end, reveal_audio_start, reveal_audio_end
+        audio_start, audio_end, reveal_audio_start, reveal_audio_end, animations
        FROM slides WHERE lesson_id = ? ORDER BY position`,
     )
       .bind(lesson.id)
       .all()
-  ).results;
+  ).results.map((s) => ({ ...s, animations: parseAnimations(s.animations) }));
   const qc = await c.env.DB.prepare("SELECT COUNT(*) AS n FROM questions WHERE lesson_id = ?").bind(lesson.id).first<{ n: number }>();
   return c.json({ lesson, semester, slides, questionCount: qc?.n ?? 0 });
 });
@@ -402,7 +403,7 @@ const FIELDS: Record<string, string[]> = {
   lessons: ["semester_id", "title", "region", "topic", "summary", "author", "position", "published", "pass_percent", "audio_key"],
   slides: [
     "lesson_id", "position", "kind", "title", "body", "image_key", "reveal_image_key", "reveal_text",
-    "audio_start", "audio_end", "reveal_audio_start", "reveal_audio_end", "notes",
+    "audio_start", "audio_end", "reveal_audio_start", "reveal_audio_end", "notes", "animations",
   ],
   questions: ["lesson_id", "position", "type", "prompt", "image_key", "reveal_image_key", "data", "explanation", "exam_eligible"],
 };
@@ -413,6 +414,7 @@ function pick(table: string, body: Record<string, unknown>) {
     if (f in body) {
       let v = body[f];
       if (f === "data" && typeof v !== "string") v = JSON.stringify(v ?? {});
+      if (f === "animations" && typeof v !== "string") v = JSON.stringify(v ?? []);
       if (typeof v === "boolean") v = v ? 1 : 0;
       out[f] = v === undefined ? null : v;
     }
@@ -426,6 +428,18 @@ function checkQuestion(body: Record<string, unknown>, existing?: QuestionRow): s
   const data = typeof body.data === "string" ? parseJson(body.data, null) : body.data ?? parseJson(existing?.data, null);
   return validateQuestionData(type, data);
 }
+
+/** Validates body.animations in place (replacing it with the cleaned list). Returns an error message or null. */
+function checkAnimations(body: Record<string, unknown>): string | null {
+  const raw = typeof body.animations === "string" ? parseJson(body.animations, undefined) : body.animations;
+  if (raw === undefined) return "Animations must be a list";
+  const r = validateAnimations(raw);
+  if ("error" in r) return r.error;
+  body.animations = r.steps;
+  return null;
+}
+
+const parseSlide = (row: any) => (row && "animations" in row ? { ...row, animations: parseAnimations(row.animations) } : row);
 
 async function insert(c: C, table: string, body: Record<string, unknown>) {
   const vals = pick(table, body);
@@ -449,10 +463,11 @@ async function update(c: C, table: string, id: string, body: Record<string, unkn
 }
 
 const staffEdit = requireUser("admin", "instructor");
-// Instructors may write quiz questions (including lesion circles) and voice-over timings; everything else is admin-only.
+// Instructors may write quiz questions (including lesion circles), voice-over timings and slide animations;
+// everything else is admin-only.
 const INSTRUCTOR_FIELDS: Record<string, string[] | "all"> = {
   questions: "all",
-  slides: ["audio_start", "audio_end", "reveal_audio_start", "reveal_audio_end"],
+  slides: ["audio_start", "audio_end", "reveal_audio_start", "reveal_audio_end", "animations"],
   lessons: ["audio_key"],
 };
 
@@ -472,6 +487,10 @@ for (const table of ["semesters", "lessons", "slides", "questions"]) {
       if (err) return bad(c, err);
       if (!body.lesson_id) return bad(c, "Missing lesson");
     }
+    if (table === "slides" && "animations" in body) {
+      const r = checkAnimations(body);
+      if (r) return bad(c, r);
+    }
     if ((table === "semesters" || table === "lessons") && !String(body.title ?? "").trim()) return bad(c, "Title is required");
     return c.json({ item: await insert(c, table, body) });
   });
@@ -485,7 +504,11 @@ for (const table of ["semesters", "lessons", "slides", "questions"]) {
       const err = checkQuestion(body, existing);
       if (err) return bad(c, err);
     }
-    return c.json({ item: await update(c, table, id, body) });
+    if (table === "slides" && "animations" in body) {
+      const err = checkAnimations(body);
+      if (err) return bad(c, err);
+    }
+    return c.json({ item: parseSlide(await update(c, table, id, body)) });
   });
   app.delete(`/api/admin/${table}/:id`, admin, async (c) => {
     await c.env.DB.prepare("PRAGMA foreign_keys = ON").run();
@@ -498,7 +521,7 @@ app.get("/api/admin/lessons/:id", staffEdit, async (c) => {
   const id = pid(c);
   const lesson = await c.env.DB.prepare("SELECT * FROM lessons WHERE id = ?").bind(id).first();
   if (!lesson) return bad(c, "Not found", 404);
-  const slides = (await c.env.DB.prepare("SELECT * FROM slides WHERE lesson_id = ? ORDER BY position").bind(id).all()).results;
+  const slides = (await c.env.DB.prepare("SELECT * FROM slides WHERE lesson_id = ? ORDER BY position").bind(id).all()).results.map(parseSlide);
   const questions = (await c.env.DB.prepare("SELECT * FROM questions WHERE lesson_id = ? ORDER BY position").bind(id).all<QuestionRow>()).results;
   return c.json({ lesson, slides, questions: questions.map((q) => ({ ...q, data: parseJson(q.data, {}) })) });
 });

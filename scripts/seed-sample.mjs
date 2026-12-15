@@ -44,9 +44,9 @@ const sql = [
    VALUES (${q(LES)}, ${q(SEM)}, ${q(L.lesson.title)}, ${q(L.lesson.region)}, ${q(L.lesson.topic)}, ${q(L.lesson.summary)}, ${q(L.lesson.author)}, 0, 1, 70, ${audioPath ? q(AUDIO_KEY) : "NULL"});`,
 ];
 L.slides.forEach((s, i) => {
-  sql.push(`INSERT INTO slides (id, lesson_id, position, kind, title, body, image_key, reveal_image_key, reveal_text, audio_start, audio_end, reveal_audio_start, reveal_audio_end, notes)
+  sql.push(`INSERT INTO slides (id, lesson_id, position, kind, title, body, image_key, reveal_image_key, reveal_text, audio_start, audio_end, reveal_audio_start, reveal_audio_end, notes, animations)
    VALUES (${q(`${LES}-s${i + 1}`)}, ${q(LES)}, ${i}, ${q(s.kind)}, ${q(s.title)}, ${q(s.body)}, ${q(s.image_key)}, ${q(s.reveal_image_key)}, ${q(s.reveal_text)},
-   ${q(s.audio_start)}, ${q(s.audio_end)}, ${q(s.reveal_audio_start)}, ${q(s.reveal_audio_end)}, ${q(s.notes || "")});`);
+   ${q(s.audio_start)}, ${q(s.audio_end)}, ${q(s.reveal_audio_start)}, ${q(s.reveal_audio_end)}, ${q(s.notes || "")}, ${q(JSON.stringify(s.animations ?? []))});`);
 });
 L.questions.forEach((x, i) => {
   sql.push(`INSERT INTO questions (id, lesson_id, position, type, prompt, image_key, reveal_image_key, data, explanation, exam_eligible)

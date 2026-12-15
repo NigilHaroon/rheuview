@@ -55,6 +55,11 @@ npm test                               # grading unit tests
   annotated image and answer text.
 - **Voice-over:** one recording per lesson; each slide (and each case's reveal) has start/end times, set with the
   sync tool (Instructor → Lessons → Edit quiz & voice-over → Sync).
+- **Slide animations:** each slide (and each case's answer) can have timed steps on its image: fade-in box with
+  caption (optional spotlight), arrow, zoom to a region, and pulsing ring. A step's start time is on the lesson's
+  narration timeline, so with the voice-over on it plays, pauses and seeks with the audio; with it off, each Next
+  brings in the next group of steps. Stored as JSON in `slides.animations` (`shared/animations.ts`). Instructors and
+  admins edit them at Instructor → Lessons → Edit quiz & voice-over → Edit animations.
 - **Click-on-lesion questions** store circles in image-relative coordinates (`x`, `y` as fractions of width and
   height, `r` as a fraction of width). A click counts if it falls inside a circle; each circle can be found once;
   `required` sets how many must be found and `maxClicks` how many markers a learner may place.

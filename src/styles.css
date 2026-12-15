@@ -201,7 +201,7 @@ textarea { resize: vertical; }
 .vo-switch.on .vo-knob::after { left: 16px; }
 .vo-player { display: flex; align-items: center; gap: 8px; }
 .vo-play { width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--teal); color: #fff; cursor: pointer; font-size: 0.8rem; }
-.vo-bar { width: 120px; height: 5px; background: #e1e6ec; border-radius: 99px; overflow: hidden; }
+.vo-bar { width: 120px; height: 7px; background: #e1e6ec; border-radius: 99px; overflow: hidden; }
 .vo-bar div { height: 100%; background: var(--teal); }
 .vo-time { font-variant-numeric: tabular-nums; font-size: 0.8rem; color: var(--muted); }
 .vo-hint { font-size: 0.8rem; color: var(--muted); }
@@ -376,6 +376,8 @@ textarea { resize: vertical; }
   .hero h1 { font-size: 1.9rem; }
   .lesson-body { grid-template-columns: 1fr; }
   .lesson-side { position: static; }
+  /* Keep Back/Next in reach under the image, so learners see each highlight as they tap. */
+  .lesson:not(.lesson-embed) .lesson-nav { position: sticky; bottom: 0; z-index: 3; background: #fff; margin: 0 -18px; padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 12px -8px rgba(15, 27, 45, 0.18); }
   .present.with-demo { grid-template-columns: 1fr; }
   .present-demo { display: none; }
   .admin { grid-template-columns: 1fr; }
@@ -401,4 +403,85 @@ textarea { resize: vertical; }
   .text-slide { padding: 28px; min-height: 260px; }
   .text-slide h2 { font-size: 1.5rem; }
   .table th, .table td { padding: 8px 10px; }
+}
+
+/* ---------------------------------------------------------------- slide animations */
+.iv-stage.iv-glide { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+.anim-caption { font-family: inherit; font-weight: 700; paint-order: stroke; stroke: rgba(0, 0, 0, 0.75); stroke-linejoin: round; }
+.anim-dim { fill: rgba(0, 0, 0, 0.55); }
+.anim-fade { animation: rv-fade-in 0.6s ease-out both; }
+.anim-pulse { animation: rv-fade-in 0.3s ease-out both; }
+.anim-pulse-ring { transform-box: fill-box; transform-origin: center; animation: rv-pulse 1.6s ease-out infinite; }
+.anim-pulse-ring2 { animation-delay: 0.8s; }
+.anim-pulse-core { filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.8)); }
+.anim-arrow-shaft { stroke-dasharray: 1; stroke-dashoffset: 1; animation: rv-draw 0.45s ease-out forwards; }
+.anim-arrow-head { animation: rv-fade-in 0.2s 0.4s ease-out both; }
+.anim-arrow .anim-caption { animation: rv-fade-in 0.3s 0.45s ease-out both; }
+.anim-paused, .anim-paused * { animation-play-state: paused !important; }
+.anim-still, .anim-still * { animation: none !important; stroke-dashoffset: 0 !important; }
+.anim-still .anim-pulse-ring { display: none; }
+@keyframes rv-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rv-draw { to { stroke-dashoffset: 0; } }
+@keyframes rv-pulse { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(2.1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .iv-stage.iv-glide { transition: none; }
+  .anim-pulse-ring { animation: none; display: none; }
+}
+
+.anim-taps { display: flex; align-items: center; gap: 6px; margin: 10px 0 2px; }
+.anim-taps span { width: 8px; height: 8px; border-radius: 50%; background: #d5dce4; }
+.anim-taps span.on { background: var(--teal); }
+.anim-taps em { font-style: normal; font-size: 0.78rem; color: var(--muted); margin-left: 4px; }
+.vo-skip { border: 1px solid var(--line); background: #fff; border-radius: 99px; font: inherit; font-size: 0.72rem; padding: 3px 7px; cursor: pointer; color: var(--muted); }
+.vo-bar { cursor: pointer; touch-action: none; }
+.present .vo-skip { background: #1b2738; border-color: #2a3a52; color: #8fa3bd; }
+
+/* animation editor */
+.ae-layout { display: grid; grid-template-columns: 230px 1fr; gap: 16px; align-items: start; }
+.ae-slides { padding: 8px; max-height: calc(100vh - 170px); overflow-y: auto; position: sticky; top: 12px; display: flex; flex-direction: column; gap: 4px; }
+.ae-seg { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 8px; border: 1px solid transparent; background: none; padding: 5px; border-radius: 8px; font: inherit; font-size: 0.8rem; text-align: left; cursor: pointer; color: var(--ink); position: relative; }
+.ae-seg:hover { background: #f0f3f6; }
+.ae-seg.on { background: var(--teal-soft); border-color: var(--teal); }
+.ae-seg img { width: 56px; height: 42px; object-fit: cover; border-radius: 4px; background: #000; }
+.ae-seg em { font-style: normal; background: var(--teal); color: #fff; border-radius: 99px; font-size: 0.7rem; font-weight: 700; padding: 1px 7px; }
+.ae-seg i { position: absolute; left: 2px; top: -2px; color: var(--amber); font-style: normal; font-size: 1.2rem; }
+.ae-main { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.ae-stage-card { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.ae-toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ae-mode { margin: 0; }
+.ae-canvas { position: relative; background: #000; border-radius: 8px; overflow: hidden; max-height: 62vh; display: flex; justify-content: center; }
+.ae-canvas img { display: block; max-width: 100%; max-height: 62vh; user-select: none; }
+.ae-canvas-inner { position: relative; line-height: 0; }
+.ae-canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; overflow: visible; }
+.ae-hit { fill: transparent; stroke: none; cursor: move; pointer-events: all; }
+.ae-hit-line { stroke: transparent; fill: none; }
+.ae-handle { fill: #fff; stroke: var(--teal); stroke-width: 2.5; vector-effect: non-scaling-stroke; cursor: grab; }
+.ae-faint { opacity: 0.35; }
+.ae-sel { opacity: 1; }
+.ae-preview-bar { margin-top: 10px; }
+.ae-transport { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; background: #f5f7fa; border-radius: 8px; }
+.ae-now { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.05rem; min-width: 64px; }
+.ae-timeline { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.ae-ruler { position: relative; height: 24px; background: #fafbfc; border-bottom: 1px solid var(--line); cursor: pointer; }
+.ae-ruler span { position: absolute; top: 4px; font-size: 0.7rem; color: var(--muted); transform: translateX(-50%); font-variant-numeric: tabular-nums; pointer-events: none; }
+.ae-lanes { position: relative; padding: 6px 0; min-height: 40px; }
+.ae-lane { position: relative; height: 28px; margin: 3px 0; }
+.ae-empty { display: flex; align-items: center; padding: 0 12px; }
+.ae-bar { position: absolute; top: 0; height: 100%; min-width: 26px; background: #1b2b44; color: #fff; border-left: 4px solid; border-radius: 6px; font-size: 0.75rem; display: flex; align-items: center; padding: 0 14px 0 7px; cursor: grab; overflow: hidden; white-space: nowrap; touch-action: none; user-select: none; }
+.ae-bar.open { background: linear-gradient(90deg, #1b2b44 70%, rgba(27, 43, 68, 0.35)); }
+.ae-bar.on { box-shadow: 0 0 0 2px var(--teal); }
+.ae-bar span { overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.ae-bar-end { position: absolute; right: 0; top: 0; bottom: 0; width: 10px; cursor: ew-resize; background: rgba(255, 255, 255, 0.15); }
+.ae-playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--red); pointer-events: none; }
+.ae-bottom { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: start; }
+.ae-inspect { display: flex; flex-direction: column; gap: 12px; }
+.ae-inspect h3 { margin: 0; }
+.ae-colors button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); cursor: pointer; }
+.ae-colors button.on { box-shadow: 0 0 0 2px var(--navy); }
+.ae-chip { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; border: 1px solid rgba(0, 0, 0, 0.2); }
+.ae-list tr { cursor: pointer; }
+.ae-list tr.active td { background: var(--teal-soft); }
+@media (max-width: 900px) {
+  .ae-layout, .ae-bottom { grid-template-columns: 1fr; }
+  .ae-slides { position: static; max-height: 220px; }
 }
