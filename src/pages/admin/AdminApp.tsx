@@ -7,6 +7,7 @@ import LessonEditor from "./LessonEditor";
 import QuestionEditor from "./QuestionEditor";
 import Users from "./Users";
 import VoiceSync from "./VoiceSync";
+import AnimationEditor from "./AnimationEditor";
 
 function AdminLogin() {
   const { login, logout, user } = useAuth();
@@ -69,6 +70,7 @@ export default function AdminApp() {
           <Route index element={<Content />} />
           <Route path="lessons/:id" element={<LessonEditor />} />
           <Route path="lessons/:id/voice" element={<VoiceSync />} />
+          <Route path="lessons/:id/animations" element={<AnimationEditor />} />
           <Route path="questions/new" element={<QuestionEditor />} />
           <Route path="questions/:id" element={<QuestionEditor />} />
           <Route path="users" element={<Users />} />

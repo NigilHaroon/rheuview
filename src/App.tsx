@@ -14,6 +14,7 @@ import AdminApp from "./pages/admin/AdminApp";
 import InstructorLesson from "./pages/InstructorLesson";
 import QuestionEditor from "./pages/admin/QuestionEditor";
 import VoiceSync from "./pages/admin/VoiceSync";
+import AnimationEditor from "./pages/admin/AnimationEditor";
 
 function Protected({ children, roles }: { children: ReactNode; roles?: Role[] }) {
   const { user, ready } = useAuth();
@@ -41,6 +42,7 @@ export default function App() {
         <Route path="/instructor" element={<Protected roles={["instructor", "admin"]}><Instructor /></Protected>} />
         <Route path="/instructor/edit/lessons/:id" element={<Protected roles={["instructor", "admin"]}><InstructorLesson /></Protected>} />
         <Route path="/instructor/edit/lessons/:id/voice" element={<Protected roles={["instructor", "admin"]}><VoiceSync /></Protected>} />
+        <Route path="/instructor/edit/lessons/:id/animations" element={<Protected roles={["instructor", "admin"]}><AnimationEditor /></Protected>} />
         <Route path="/instructor/edit/questions/new" element={<Protected roles={["instructor", "admin"]}><QuestionEditor /></Protected>} />
         <Route path="/instructor/edit/questions/:id" element={<Protected roles={["instructor", "admin"]}><QuestionEditor /></Protected>} />
         <Route path="*" element={<Navigate to={user ? "/learn" : "/"} replace />} />

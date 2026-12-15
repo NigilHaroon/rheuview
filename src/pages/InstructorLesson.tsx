@@ -12,6 +12,8 @@ export default function InstructorLesson() {
   useEffect(() => { load(); }, [id]);
   if (!d) return <div className="loading">Loading…</div>;
   const synced = d.slides.filter((s: any) => s.audio_start != null).length;
+  const animated = d.slides.filter((s: any) => s.animations?.length).length;
+  const animSteps = d.slides.reduce((n: number, s: any) => n + (s.animations?.length ?? 0), 0);
 
   const setAudio = async (key: string | null) => {
     await api(`/api/admin/lessons/${id}`, { method: "PUT", body: { audio_key: key } });
@@ -43,6 +45,17 @@ export default function InstructorLesson() {
             {msg && <span className="saved">✓ {msg}</span>}
           </div>
         </div>
+      </section>
+
+      <section className="card form" style={{ marginTop: 18 }}>
+        <div className="section-row">
+          <h3>Slide animations</h3>
+          <Link className="btn btn-sm btn-primary" to={`/instructor/edit/lessons/${id}/animations`}>Edit animations</Link>
+        </div>
+        <p className="small muted" style={{ margin: 0 }}>
+          Fade-ins, arrows, zooms and pulsing rings that play on the slide images in time with the voice-over.{" "}
+          {animSteps ? `${animSteps} step${animSteps === 1 ? "" : "s"} on ${animated} slide${animated === 1 ? "" : "s"}.` : "None yet."}
+        </p>
       </section>
 
       <section className="card" style={{ marginTop: 18 }}>
